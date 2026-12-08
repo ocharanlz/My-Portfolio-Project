@@ -11,15 +11,15 @@ export default function About() {
           </h2>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-black sm:text-base">
+        <p className="mt-4 text-justify text-sm leading-relaxed text-black sm:text-base">
           {about.summary}
         </p>
 
-        <div className="mt-6 rounded-2xl border border-violet-200 bg-lavender-50 p-5">
+        <div className="mt-6 rounded-2xl border border-violet-200 bg-lavender-50 p-4 sm:p-5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-violet-800">
             Core Competencies
           </h3>
-          <p className="mt-2 text-sm text-black">
+          <p className="mt-2 text-justify text-sm text-black">
             {about.softSkills.join(" • ")}
           </p>
         </div>

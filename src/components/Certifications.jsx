@@ -15,7 +15,7 @@ export default function Certifications() {
           {certifications.map((cert) => (
             <li
               key={cert.id}
-              className="rounded-2xl border border-violet-200 bg-lavender-50/70 p-5"
+              className="rounded-2xl border border-violet-200 bg-lavender-50/70 p-4 sm:p-5"
             >
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                 <h3 className="font-display text-base font-bold text-black">
@@ -25,7 +25,7 @@ export default function Certifications() {
                   {cert.date}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm text-black">{cert.description}</p>
+              <p className="mt-1.5 text-justify text-sm text-black">{cert.description}</p>
             </li>
           ))}
         </ul>

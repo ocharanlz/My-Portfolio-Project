@@ -15,10 +15,10 @@ export default function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="rounded-2xl border border-violet-200 bg-lavender-50/70 p-6"
+              className="rounded-2xl border border-violet-200 bg-lavender-50/70 p-4 sm:p-6"
             >
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                <h3 className="font-display text-lg font-bold text-black sm:text-xl">
+                <h3 className="font-display text-base font-bold text-black sm:text-xl">
                   {project.title} — {project.subtitle}
                 </h3>
                 <span className="text-xs font-semibold text-violet-800">
@@ -26,13 +26,13 @@ export default function Projects() {
                 </span>
               </div>
 
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-black">
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-justify text-sm leading-relaxed text-black">
                 {project.highlights.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
 
-              <p className="mt-4 text-xs text-black">
+              <p className="mt-4 text-justify text-xs text-black">
                 <strong className="font-semibold text-violet-800">
                   Technologies Used:{" "}
                 </strong>

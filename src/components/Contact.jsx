@@ -54,7 +54,7 @@ export default function Contact() {
           <h2 className="mt-3 font-display text-3xl font-bold text-black sm:text-4xl">
             Let&apos;s Connect
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-800 sm:text-base">
+          <p className="mt-2 max-w-2xl text-justify text-sm text-zinc-800 sm:text-base">
             Open to OJT opportunities, web development collaborations, and UI
             design projects. Feel free to reach out directly.
           </p>
@@ -75,11 +75,11 @@ export default function Contact() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
                 <FiMail className="h-5 w-5" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
                   Email
                 </p>
-                <p className="font-semibold text-black">{personalInfo.email}</p>
+                <p className="break-all font-semibold text-black">{personalInfo.email}</p>
               </div>
             </a>
 
@@ -174,7 +174,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 disabled:opacity-60 sm:w-auto"
               >
                 <FiSend className="h-4 w-4" />
                 {status === "sending" ? "Sending..." : "Send Message"}

@@ -18,7 +18,7 @@ export default function Education() {
           {education.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-violet-200 bg-white p-6"
+              className="rounded-2xl border border-violet-200 bg-white p-4 sm:p-6"
             >
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                 <h3 className="font-display text-base font-bold text-black sm:text-lg">
@@ -32,7 +32,7 @@ export default function Education() {
                 {item.degree}
               </p>
               <p className="text-xs text-zinc-700">{item.location}</p>
-              <p className="mt-3 text-sm text-black">{item.description}</p>
+              <p className="mt-3 text-justify text-sm text-black">{item.description}</p>
             </article>
           ))}
         </div>

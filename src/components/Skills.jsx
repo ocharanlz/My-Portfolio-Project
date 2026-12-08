@@ -18,12 +18,12 @@ export default function Skills() {
           {skillCategories.map((category) => (
             <div
               key={category.id}
-              className="rounded-2xl border border-violet-200 bg-white p-5"
+              className="rounded-2xl border border-violet-200 bg-white p-4 sm:p-5"
             >
               <h3 className="font-display text-base font-bold text-black">
                 {category.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-black">
+              <p className="mt-1.5 text-justify text-sm leading-relaxed text-black">
                 {category.items.map((item) => item.name).join(", ")}
               </p>
             </div>
