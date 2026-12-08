@@ -5,12 +5,20 @@ import { personalInfo } from "../data/portfolioData";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
 
-  const returnUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/#contact`
-      : "https://my-portfolio-lezil-orgasa.vercel.app/#contact";
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setFormData({ name: "", email: "", message: "" });
+  };
 
   return (
     <section
@@ -87,24 +95,14 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Direct FormSubmit POST Form (Zero CORS issues) */}
+          {/* Reliable Email Form (opens pre-filled email to Lezil, zero third-party server downtime) */}
           <motion.form
-            action={`https://formsubmit.co/${personalInfo.email}`}
-            method="POST"
-            onSubmit={() => setSubmitting(true)}
+            onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="rounded-3xl border border-violet-200 bg-white p-6 shadow-card sm:p-8 lg:col-span-7"
           >
-            <input
-              type="hidden"
-              name="_subject"
-              value={`New Portfolio Inquiry from ${formData.name || "Visitor"}`}
-            />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value={returnUrl} />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -161,12 +159,17 @@ export default function Contact() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="submit"
-                disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 sm:w-auto"
               >
                 <FiSend className="h-4 w-4" />
-                {submitting ? "Sending..." : "Send Message"}
+                Send Message
               </button>
+
+              {sent && (
+                <span className="text-xs font-semibold text-violet-700">
+                  Opening your email app to send to {personalInfo.email}.
+                </span>
+              )}
             </div>
           </motion.form>
         </div>
