@@ -13,7 +13,9 @@ export default function Contact() {
     e.preventDefault();
     setSending(true);
 
-    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+    const web3Key =
+      import.meta.env.VITE_WEB3FORMS_KEY ||
+      "dbe34af0-5a73-4898-9a6e-f1489721fb6b";
 
     try {
       let response;
