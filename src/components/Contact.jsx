@@ -13,9 +13,7 @@ export default function Contact() {
     e.preventDefault();
     setSending(true);
 
-    const web3Key =
-      import.meta.env.VITE_WEB3FORMS_KEY ||
-      "dbe34af0-5a73-4898-9a6e-f1489721fb6b";
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
 
     try {
       let response;
@@ -34,6 +32,7 @@ export default function Contact() {
             email: formData.email,
             message: formData.message,
             subject: `New Portfolio Inquiry from ${formData.name}`,
+            botcheck: "",
           }),
         });
       } else {
