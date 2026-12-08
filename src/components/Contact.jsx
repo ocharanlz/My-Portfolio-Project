@@ -1,57 +1,16 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiPhone, FiMapPin, FiSend, FiCheckCircle } from "react-icons/fi";
+import { FiMail, FiPhone, FiMapPin, FiSend } from "react-icons/fi";
 import { personalInfo } from "../data/portfolioData";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [errorMsg, setErrorMsg] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("sending");
-    setErrorMsg("");
-
-    try {
-      const payload = new FormData();
-      payload.append("name", formData.name);
-      payload.append("email", formData.email);
-      payload.append("message", formData.message);
-      payload.append("_subject", `New Portfolio Inquiry from ${formData.name}`);
-      payload.append("_captcha", "false");
-      payload.append("_template", "table");
-
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${personalInfo.email}`,
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: payload,
-        }
-      );
-
-      const data = await response.json().catch(() => ({}));
-
-      if (response.ok && (data.success === "true" || data.success === true)) {
-        setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
-      } else {
-        setStatus("error");
-        setErrorMsg(
-          data.message ||
-            `Could not send. Please check ${personalInfo.email} to activate FormSubmit or email directly.`
-        );
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg(
-        `Could not send. Please email ${personalInfo.email} directly.`
-      );
-    }
-  };
+  const returnUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/#contact`
+      : "https://my-portfolio-lezil-orgasa.vercel.app/#contact";
 
   return (
     <section
@@ -92,7 +51,9 @@ export default function Contact() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
                   Email
                 </p>
-                <p className="break-all font-semibold text-black">{personalInfo.email}</p>
+                <p className="break-all font-semibold text-black">
+                  {personalInfo.email}
+                </p>
               </div>
             </a>
 
@@ -126,14 +87,25 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* FormSubmit AJAX Form */}
+          {/* Direct FormSubmit POST Form (Zero CORS issues) */}
           <motion.form
-            onSubmit={handleSubmit}
+            action={`https://formsubmit.co/${personalInfo.email}`}
+            method="POST"
+            onSubmit={() => setSubmitting(true)}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="rounded-3xl border border-violet-200 bg-white p-6 shadow-card sm:p-8 lg:col-span-7"
           >
+            <input
+              type="hidden"
+              name="_subject"
+              value={`New Portfolio Inquiry from ${formData.name || "Visitor"}`}
+            />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value={returnUrl} />
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-black">
@@ -141,6 +113,7 @@ export default function Contact() {
                 </label>
                 <input
                   type="text"
+                  name="name"
                   required
                   value={formData.name}
                   onChange={(e) =>
@@ -156,6 +129,7 @@ export default function Contact() {
                 </label>
                 <input
                   type="email"
+                  name="email"
                   required
                   value={formData.email}
                   onChange={(e) =>
@@ -173,6 +147,7 @@ export default function Contact() {
               </label>
               <textarea
                 rows={4}
+                name="message"
                 required
                 value={formData.message}
                 onChange={(e) =>
@@ -186,24 +161,12 @@ export default function Contact() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <button
                 type="submit"
-                disabled={status === "sending"}
+                disabled={submitting}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 disabled:opacity-60 sm:w-auto"
               >
                 <FiSend className="h-4 w-4" />
-                {status === "sending" ? "Sending..." : "Send Message"}
+                {submitting ? "Sending..." : "Send Message"}
               </button>
-
-              {status === "success" && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700">
-                  <FiCheckCircle className="h-4 w-4" />
-                  Message sent to {personalInfo.firstName}!
-                </span>
-              )}
-              {status === "error" && (
-                <span className="text-xs font-semibold text-red-600">
-                  {errorMsg || `Could not send. Please email ${personalInfo.email} directly.`}
-                </span>
-              )}
             </div>
           </motion.form>
         </div>
