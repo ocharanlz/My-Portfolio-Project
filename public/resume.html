@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATS Resume — Lezil Ocharan Orgasa</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f5f5;
+        color: #000000;
+        padding: 24px 16px 48px;
+        line-height: 1.45;
+      }
+      .toolbar {
+        max-width: 800px;
+        margin: 0 auto 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid #c4b5fd;
+        background: #f5f3ff;
+        color: #000000;
+        padding: 9px 20px;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn:hover {
+        background: #ede9fe;
+        border-color: #a78bfa;
+        transform: translateY(-1px);
+      }
+      .btn svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        color: #6d28d9;
+      }
+      .btn-primary {
+        background: #7c3aed;
+        border-color: #7c3aed;
+        color: #ffffff;
+        box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.45);
+      }
+      .btn-primary:hover {
+        background: #6d28d9;
+        border-color: #6d28d9;
+      }
+      .btn-primary svg {
+        color: #ffffff;
+      }
+      .sheet {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #d4d4d4;
+        padding: 36px 44px;
+      }
+      header {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #000000;
+        letter-spacing: 0.02em;
+      }
+      .role {
+        font-size: 13px;
+        font-weight: 700;
+        color: #000000;
+        margin-top: 2px;
+      }
+      .contact {
+        font-size: 12px;
+        color: #000000;
+        margin-top: 6px;
+      }
+      section {
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #000000;
+        border-bottom: 1px solid #000000;
+        padding-bottom: 3px;
+        margin-bottom: 8px;
+      }
+      p,
+      li {
+        font-size: 12.5px;
+        color: #000000;
+      }
+      .entry {
+        margin-bottom: 10px;
+      }
+      .entry-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #000000;
+      }
+      .entry-meta {
+        font-size: 12px;
+        color: #000000;
+        margin-bottom: 4px;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 3px;
+      }
+      .skill-line {
+        margin-bottom: 4px;
+      }
+      @media print {
+        @page {
+          margin: 0.5in;
+        }
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .sheet {
+          border: none;
+          padding: 0;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="/" class="btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Back to Portfolio
+      </a>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <main id="ats-resume" class="sheet">
+      <header>
+        <h1>LEZIL OCHARAN ORGASA</h1>
+        <div class="role">Web Developer &amp; UI Designer | BSIT 4A</div>
+        <div class="contact">
+          Email: lezorgasa@gmail.com | Phone: 09703082786 | Location: Legazpi City / Guinobatan, Albay
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary of Skills</h2>
+        <p>
+          Knowledgeable in web development, responsive user interface design, and database management. Has experience using React.js, Tailwind CSS, HTML, and CSS to develop user-friendly web interfaces. Familiar with MySQL for database creation and management, as well as Git and GitHub for source code management. Possesses basic technical skills in computer hardware troubleshooting, software installation, and system maintenance. Willing to learn new technologies, improve technical abilities, and contribute to software development projects.
+        </p>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <p class="skill-line"><strong>Programming Languages:</strong> HTML, CSS</p>
+        <p class="skill-line"><strong>Frontend Development and UI Design:</strong> React.js, Tailwind CSS, Responsive Web Design</p>
+        <p class="skill-line"><strong>Backend Development and Databases:</strong> MySQL, Database Management</p>
+        <p class="skill-line"><strong>DevOps and Development Tools:</strong> Git, GitHub, Visual Studio Code</p>
+        <p class="skill-line"><strong>Hardware and Technical Support:</strong> Computer Troubleshooting, Hardware Diagnostics, Basic Computer Maintenance, Hardware and Software Installation</p>
+      </section>
+
+      <section>
+        <h2>Works Created / Academic Projects</h2>
+        <div class="entry">
+          <div class="entry-title">Hour Wash – Web-Based Laundry Service Management System</div>
+          <div class="entry-meta">BSIT Capstone Project</div>
+          <ul>
+            <li>Developed a web-based laundry service management platform designed to improve laundry operations and customer service.</li>
+            <li>Implemented online laundry booking, walk-in order management, and machine availability monitoring.</li>
+            <li>Designed features for order tracking, customer management, QR code tagging, and laundry status notifications.</li>
+            <li>Contributed to the development of a centralized system for managing laundry transactions and operational records.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title">Responsive Web Interfaces and UI Designs</div>
+          <div class="entry-meta">Frontend Development / UI Works</div>
+          <ul>
+            <li>Created responsive website interfaces using React.js and Tailwind CSS.</li>
+            <li>Designed user-friendly layouts suitable for desktop, tablet, and mobile devices.</li>
+            <li>Applied modern web design principles to improve usability and accessibility.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Educational Background</h2>
+        <div class="entry">
+          <div class="entry-title">Computer Arts and Technological College, Inc. (CATC)</div>
+          <div class="entry-meta">
+            Bachelor of Science in Information Technology (BSIT 4A) | Legazpi City, Albay | 2023 – Present
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-title">Malipo National High School</div>
+          <div class="entry-meta">
+            Senior High School – Computer Systems Servicing (CSS) | Guinobatan, Albay | 2020 – 2023
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Certifications and Training</h2>
+        <ul>
+          <li>Cybersecurity – February 24, 2025</li>
+          <li>Philippine Government Digital Transformation through the eGovPH App</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

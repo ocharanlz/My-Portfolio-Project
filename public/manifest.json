@@ -1,0 +1,15 @@
+{
+  "name": "Lezil Ocharan Orgasa — Portfolio",
+  "short_name": "Lezil Orgasa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ede9fe",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
