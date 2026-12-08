@@ -6,37 +6,50 @@ import { personalInfo } from "../data/portfolioData";
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
+    setErrorMsg("");
 
     try {
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("email", formData.email);
+      payload.append("message", formData.message);
+      payload.append("_subject", `New Portfolio Inquiry from ${formData.name}`);
+      payload.append("_captcha", "false");
+      payload.append("_template", "table");
+
       const response = await fetch(
         `https://formsubmit.co/ajax/${personalInfo.email}`,
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            _subject: `New Portfolio Inquiry from ${formData.name}`,
-          }),
+          body: payload,
         }
       );
 
-      if (response.ok) {
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && (data.success === "true" || data.success === true)) {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
       } else {
         setStatus("error");
+        setErrorMsg(
+          data.message ||
+            `Could not send. Please check ${personalInfo.email} to activate FormSubmit or email directly.`
+        );
       }
     } catch {
       setStatus("error");
+      setErrorMsg(
+        `Could not send. Please email ${personalInfo.email} directly.`
+      );
     }
   };
 
@@ -188,7 +201,7 @@ export default function Contact() {
               )}
               {status === "error" && (
                 <span className="text-xs font-semibold text-red-600">
-                  Could not send. Please email {personalInfo.email} directly.
+                  {errorMsg || `Could not send. Please email ${personalInfo.email} directly.`}
                 </span>
               )}
             </div>
