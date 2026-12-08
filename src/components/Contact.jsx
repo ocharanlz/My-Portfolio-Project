@@ -5,10 +5,69 @@ import { personalInfo } from "../data/portfolioData";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [deliveryNote, setDeliveryNote] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSending(true);
+
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+
+    try {
+      let response;
+
+      if (web3Key) {
+        // Primary: Web3Forms (100% reliable automatic Gmail delivery)
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            subject: `New Portfolio Inquiry from ${formData.name}`,
+          }),
+        });
+      } else {
+        // Secondary: FormSubmit AJAX automatic delivery
+        const payload = new FormData();
+        payload.append("name", formData.name);
+        payload.append("email", formData.email);
+        payload.append("message", formData.message);
+        payload.append("_subject", `New Portfolio Inquiry from ${formData.name}`);
+        payload.append("_captcha", "false");
+        payload.append("_template", "table");
+
+        response = await fetch(
+          `https://formsubmit.co/ajax/${personalInfo.email}`,
+          {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: payload,
+          }
+        );
+      }
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && (data.success === true || data.success === "true")) {
+        setDeliveryNote(`Message delivered directly to ${personalInfo.email}.`);
+        setSent(true);
+        setFormData({ name: "", email: "", message: "" });
+        setSending(false);
+        return;
+      }
+    } catch {
+      // Fall through to mailto fallback if third-party host is down
+    }
+
+    // Fallback: open pre-filled email app so the message is never lost
     const subject = encodeURIComponent(
       `Portfolio Inquiry from ${formData.name}`
     );
@@ -16,8 +75,10 @@ export default function Contact() {
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
     window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setDeliveryNote("Email app opened via direct mailto link.");
     setSent(true);
     setFormData({ name: "", email: "", message: "" });
+    setSending(false);
   };
 
   return (
@@ -122,7 +183,7 @@ export default function Contact() {
                 </h4>
 
                 <p className="mt-1.5 text-sm font-semibold text-violet-700">
-                  Email app opened via direct mailto link.
+                  {deliveryNote || "Email app opened via direct mailto link."}
                 </p>
 
                 <p className="mt-2 max-w-md text-sm text-zinc-700">
@@ -195,10 +256,11 @@ export default function Contact() {
                 <div className="mt-5">
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 sm:w-auto"
+                    disabled={sending}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-violet-700 disabled:opacity-60 sm:w-auto"
                   >
                     <FiSend className="h-4 w-4" />
-                    Send Message
+                    {sending ? "Sending..." : "Send Message"}
                   </button>
                 </div>
               </form>
