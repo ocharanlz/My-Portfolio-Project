@@ -190,7 +190,7 @@
       @media print {
         @page {
           size: letter;
-          margin: 0.5in;
+          margin: 0.4in;
         }
         body {
           background: #ffffff;
@@ -316,20 +316,54 @@
             scale: 2,
             backgroundColor: "#ffffff",
             useCORS: true,
+            windowWidth: 816,
+            onclone: (clonedDoc) => {
+              const clonedSheet = clonedDoc.getElementById("ats-resume");
+              if (!clonedSheet) return;
+              clonedSheet.style.width = "816px";
+              clonedSheet.style.maxWidth = "816px";
+              clonedSheet.style.padding = "28px 38px";
+              clonedSheet.style.border = "none";
+              clonedSheet.style.margin = "0";
+              clonedSheet.style.lineHeight = "1.38";
+
+              clonedSheet.querySelectorAll("section").forEach((sec) => {
+                sec.style.marginBottom = "12px";
+              });
+              const header = clonedSheet.querySelector("header");
+              if (header) {
+                header.style.paddingBottom = "10px";
+                header.style.marginBottom = "12px";
+              }
+              const h1 = clonedSheet.querySelector("h1");
+              if (h1) h1.style.fontSize = "22px";
+              clonedSheet.querySelectorAll("h2").forEach((h2) => {
+                h2.style.fontSize = "12.5px";
+                h2.style.marginBottom = "6px";
+              });
+              clonedSheet.querySelectorAll("p, li").forEach((node) => {
+                node.style.fontSize = "12px";
+              });
+              clonedSheet.querySelectorAll(".entry").forEach((entry) => {
+                entry.style.marginBottom = "8px";
+              });
+            },
           });
+
           const imgData = canvas.toDataURL("image/png");
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF("p", "mm", "letter");
           const pageWidth = pdf.internal.pageSize.getWidth();
           const pageHeight = pdf.internal.pageSize.getHeight();
-          const margin = 8;
+          const margin = 6;
           const usableWidth = pageWidth - margin * 2;
-          let imgHeight = (canvas.height * usableWidth) / canvas.width;
+          const usableHeight = pageHeight - margin * 2;
           let imgWidth = usableWidth;
+          let imgHeight = (canvas.height * usableWidth) / canvas.width;
 
-          if (imgHeight > pageHeight - margin * 2) {
-            const ratio = (pageHeight - margin * 2) / imgHeight;
-            imgHeight = pageHeight - margin * 2;
+          if (imgHeight > usableHeight) {
+            const ratio = usableHeight / imgHeight;
+            imgHeight = usableHeight;
             imgWidth = usableWidth * ratio;
           }
 
