@@ -189,6 +189,7 @@
       }
       @media print {
         @page {
+          size: letter;
           margin: 0.5in;
         }
         body {
@@ -318,7 +319,7 @@
           });
           const imgData = canvas.toDataURL("image/png");
           const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF("p", "mm", "a4");
+          const pdf = new jsPDF("p", "mm", "letter");
           const pageWidth = pdf.internal.pageSize.getWidth();
           const pageHeight = pdf.internal.pageSize.getHeight();
           const margin = 8;
