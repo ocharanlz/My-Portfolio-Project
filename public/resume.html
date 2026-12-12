@@ -6,6 +6,8 @@
     <title>ATS Resume — Lezil Ocharan Orgasa</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -214,13 +216,13 @@
         Back to Portfolio
       </a>
       <div class="btn-group">
-        <button class="btn btn-primary" onclick="window.print()">
+        <button id="download-pdf-btn" class="btn btn-primary" onclick="downloadPDF()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Save as PDF
+          <span id="download-pdf-label">Save as PDF</span>
         </button>
       </div>
     </div>
@@ -298,5 +300,49 @@
         </ul>
       </section>
     </main>
+
+    <script>
+      async function downloadPDF() {
+        const btn = document.getElementById("download-pdf-btn");
+        const label = document.getElementById("download-pdf-label");
+        const el = document.getElementById("ats-resume");
+
+        btn.disabled = true;
+        label.textContent = "Downloading PDF...";
+
+        try {
+          const canvas = await html2canvas(el, {
+            scale: 2,
+            backgroundColor: "#ffffff",
+            useCORS: true,
+          });
+          const imgData = canvas.toDataURL("image/png");
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF("p", "mm", "a4");
+          const pageWidth = pdf.internal.pageSize.getWidth();
+          const pageHeight = pdf.internal.pageSize.getHeight();
+          const margin = 8;
+          const usableWidth = pageWidth - margin * 2;
+          let imgHeight = (canvas.height * usableWidth) / canvas.width;
+          let imgWidth = usableWidth;
+
+          if (imgHeight > pageHeight - margin * 2) {
+            const ratio = (pageHeight - margin * 2) / imgHeight;
+            imgHeight = pageHeight - margin * 2;
+            imgWidth = usableWidth * ratio;
+          }
+
+          const xOffset = (pageWidth - imgWidth) / 2;
+          pdf.addImage(imgData, "PNG", xOffset, margin, imgWidth, imgHeight);
+          pdf.save("Lezil_Ocharan_Orgasa_Resume.pdf");
+        } catch (err) {
+          console.error(err);
+          alert("Could not generate PDF. Please try again.");
+        } finally {
+          btn.disabled = false;
+          label.textContent = "Save as PDF";
+        }
+      }
+    </script>
   </body>
 </html>
