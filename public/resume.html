@@ -23,7 +23,7 @@
         overflow-x: hidden;
       }
       .toolbar {
-        max-width: 800px;
+        max-width: 816px;
         margin: 0 auto 16px;
         display: flex;
         flex-wrap: wrap;
@@ -76,53 +76,55 @@
         color: #ffffff;
       }
       .sheet {
-        max-width: 800px;
+        max-width: 816px;
         width: 100%;
+        min-height: 1056px;
         margin: 0 auto;
         background: #ffffff;
         border: 1px solid #d4d4d4;
-        padding: 36px 44px;
+        padding: 44px 52px;
         overflow-wrap: break-word;
         word-wrap: break-word;
       }
       header {
         border-bottom: 2px solid #000000;
-        padding-bottom: 12px;
-        margin-bottom: 16px;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
       }
       h1 {
-        font-size: 24px;
+        font-size: 25px;
         font-weight: 700;
         color: #000000;
         letter-spacing: 0.02em;
       }
       .role {
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 700;
         color: #000000;
-        margin-top: 2px;
+        margin-top: 3px;
       }
       .contact {
-        font-size: 12px;
+        font-size: 12.5px;
         color: #000000;
         margin-top: 6px;
       }
       section {
-        margin-bottom: 16px;
+        margin-bottom: 18px;
       }
       h2 {
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: #000000;
         border-bottom: 1px solid #000000;
-        padding-bottom: 3px;
-        margin-bottom: 8px;
+        padding-bottom: 4px;
+        margin-bottom: 10px;
       }
       p,
       li {
-        font-size: 12.5px;
+        font-size: 13px;
+        line-height: 1.5;
         color: #000000;
         text-align: justify;
       }
@@ -144,6 +146,7 @@
           padding: 10px 16px;
         }
         .sheet {
+          min-height: auto;
           padding: 20px 16px;
           border-radius: 8px;
         }
@@ -322,30 +325,40 @@
               if (!clonedSheet) return;
               clonedSheet.style.width = "816px";
               clonedSheet.style.maxWidth = "816px";
-              clonedSheet.style.padding = "28px 38px";
+              clonedSheet.style.minHeight = "1056px";
+              clonedSheet.style.padding = "44px 52px";
               clonedSheet.style.border = "none";
               clonedSheet.style.margin = "0";
-              clonedSheet.style.lineHeight = "1.38";
+              clonedSheet.style.borderRadius = "0";
 
-              clonedSheet.querySelectorAll("section").forEach((sec) => {
-                sec.style.marginBottom = "12px";
-              });
               const header = clonedSheet.querySelector("header");
               if (header) {
-                header.style.paddingBottom = "10px";
-                header.style.marginBottom = "12px";
+                header.style.paddingBottom = "14px";
+                header.style.marginBottom = "18px";
               }
               const h1 = clonedSheet.querySelector("h1");
-              if (h1) h1.style.fontSize = "22px";
+              if (h1) h1.style.fontSize = "25px";
+              const role = clonedSheet.querySelector(".role");
+              if (role) role.style.fontSize = "13.5px";
+              const contact = clonedSheet.querySelector(".contact");
+              if (contact) contact.style.fontSize = "12.5px";
+
+              clonedSheet.querySelectorAll("section").forEach((sec) => {
+                sec.style.marginBottom = "18px";
+              });
               clonedSheet.querySelectorAll("h2").forEach((h2) => {
-                h2.style.fontSize = "12.5px";
-                h2.style.marginBottom = "6px";
+                h2.style.fontSize = "13.5px";
+                h2.style.marginBottom = "10px";
               });
               clonedSheet.querySelectorAll("p, li").forEach((node) => {
-                node.style.fontSize = "12px";
+                node.style.fontSize = "13px";
+                node.style.lineHeight = "1.5";
               });
-              clonedSheet.querySelectorAll(".entry").forEach((entry) => {
-                entry.style.marginBottom = "8px";
+              clonedSheet.querySelectorAll(".entry-title").forEach((t) => {
+                t.style.fontSize = "13.5px";
+              });
+              clonedSheet.querySelectorAll(".entry-meta").forEach((m) => {
+                m.style.fontSize = "12.5px";
               });
             },
           });
@@ -355,20 +368,17 @@
           const pdf = new jsPDF("p", "mm", "letter");
           const pageWidth = pdf.internal.pageSize.getWidth();
           const pageHeight = pdf.internal.pageSize.getHeight();
-          const margin = 6;
-          const usableWidth = pageWidth - margin * 2;
-          const usableHeight = pageHeight - margin * 2;
-          let imgWidth = usableWidth;
-          let imgHeight = (canvas.height * usableWidth) / canvas.width;
+          let imgWidth = pageWidth;
+          let imgHeight = (canvas.height * pageWidth) / canvas.width;
 
-          if (imgHeight > usableHeight) {
-            const ratio = usableHeight / imgHeight;
-            imgHeight = usableHeight;
-            imgWidth = usableWidth * ratio;
+          if (imgHeight > pageHeight) {
+            const ratio = pageHeight / imgHeight;
+            imgHeight = pageHeight;
+            imgWidth = pageWidth * ratio;
           }
 
           const xOffset = (pageWidth - imgWidth) / 2;
-          pdf.addImage(imgData, "PNG", xOffset, margin, imgWidth, imgHeight);
+          pdf.addImage(imgData, "PNG", xOffset, 0, imgWidth, imgHeight);
           pdf.save("Lezil_Ocharan_Orgasa_Resume.pdf");
         } catch (err) {
           console.error(err);
